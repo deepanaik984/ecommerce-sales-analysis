@@ -2,6 +2,8 @@
 
 Analysis of a Brazilian online marketplace (Olist) to understand revenue, product performance, customers and delivery.
 
+**Summary:** Analysed 96,478 delivered orders (R$13.2M revenue) from Olist. The top 10 categories give 62.4% of revenue and São Paulo alone 38.3%. 8.1% of orders arrive late and only 3.0% of customers buy again.
+
 ## Business questions
 - How much revenue and how many orders does the business have?
 - How do sales change month by month?
