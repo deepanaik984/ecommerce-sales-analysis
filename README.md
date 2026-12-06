@@ -12,7 +12,7 @@ Analysis of a Brazilian online marketplace (Olist) to understand revenue, produc
 - How do customers pay, and how many come back?
 
 ## Tools
-Python (pandas, matplotlib), SQL (SQLite and MySQL: joins, CTEs, window functions), Jupyter Notebook, MySQL Workbench
+Python (pandas, matplotlib), MySQL (joins, CTEs, window functions), Jupyter Notebook, MySQL Workbench
 
 ## Dataset
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (Kaggle). Only delivered orders are analysed.
@@ -146,10 +146,29 @@ Top rows of the result (customer IDs shortened):
 | dc4802a7... | 6,735 | 4 |
 
 ## How to run
-1. Download the dataset from Kaggle and put the CSV files in a folder named `data/` next to the notebook.
-2. Install the libraries: `pip install pandas matplotlib jupyter`
+
+### Python notebook
+1. Download the dataset from [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and put the CSV files in a folder named `data/` next to the notebook.
+2. Install the libraries:
+```bash
+pip install -r requirements.txt
+```
 3. Open `ecommerce_sales_analysis.ipynb` and run all cells.
-4. To use MySQL, load the CSV files into a database named `olist`, then run the queries in `queries_mysql.sql` (MySQL 8.0+).
+
+### MySQL queries (MySQL 8.0+)
+1. In MySQL Workbench, create a database: `CREATE DATABASE olist;`
+2. Right-click the `olist` schema, choose **Table Data Import Wizard**, and import each CSV into a new table with the name shown below.
+3. Check that date columns such as `order_purchase_timestamp` are imported as `DATETIME`, because the queries use date functions on them.
+4. Run the queries in `queries_mysql.sql`.
+
+| CSV file | Table name |
+|---|---|
+| olist_orders_dataset.csv | orders |
+| olist_order_items_dataset.csv | order_items |
+| olist_customers_dataset.csv | customers |
+| olist_products_dataset.csv | products |
+| olist_order_payments_dataset.csv | payments |
+| product_category_name_translation.csv | category_translation |
 
 ## Limitations
 - The dataset covers orders from late 2016 to October 2018. Monthly trends use only full months (January 2017 to August 2018), because 2016 has very few orders and the last months of 2018 are incomplete.
@@ -164,3 +183,4 @@ Top rows of the result (customer IDs shortened):
 - `ecommerce_sales_analysis.ipynb`: full analysis with explanations and charts
 - `queries_mysql.sql`: all SQL queries for MySQL
 - `screenshots/`: charts and query results
+- `requirements.txt`: Python libraries needed for the notebook
