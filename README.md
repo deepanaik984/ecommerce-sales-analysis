@@ -39,7 +39,7 @@ All money values are in Brazilian reais (R$). Revenue means product price only a
 
 ### Notebook charts (Python)
 **Monthly revenue trend**
-![monthly revenue](screenshots/nb_monthly_revenue.png)
+![monthly_revenue](screenshots/nb_monthly_revenue.png)
 
 **Top 10 categories by revenue**
 ![Top categories chart](screenshots/nb_top_categories.png)
