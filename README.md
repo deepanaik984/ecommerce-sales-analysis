@@ -2,7 +2,7 @@
 
 Analysis of a Brazilian online marketplace (Olist) to understand revenue, product performance, customers and delivery.
 
-**Summary:** Analysed 96,478 delivered orders (R$13.2M revenue) from Olist. The top 10 categories give 62.4% of revenue and São Paulo alone 38.3%. 8.1% of orders arrive late and only 3.0% of customers buy again.
+**Summary:** Analysed 96,478 delivered orders (R$13.2M product revenue, excluding shipping) from Olist. The top 10 categories give 62.4% of revenue and São Paulo alone 38.3%. 8.1% of orders arrive late and only 3.0% of customers buy again.
 
 ## Business questions
 - How much revenue and how many orders does the business have?
@@ -39,13 +39,19 @@ All money values are in Brazilian reais (R$). Revenue means product price only a
 
 ### Notebook charts (Python)
 **Monthly revenue trend**
-![Monthly revenue](screenshots/monthly_revenue.png)
+![Monthly revenue](screenshots/monthly_revenue.png) 
+
+*Revenue grew from R$111,798.36 in January 2017 to a peak of R$987,765.37 in November 2017. After a dip in December 2017, it stayed between roughly R$0.8M and R$1.0M until August 2018.*
 
 **Top 10 categories by revenue**
 ![Top categories chart](screenshots/nb_top_categories.png)
 
+*Health_beauty (R$1,233,131.72, 9.3% of revenue) and watches_gifts (R$1,166,176.98, 8.8%) lead. The top 10 categories together give 62.4% of revenue.*
+
 **Top 10 states by revenue**
 ![Top states chart](screenshots/nb_top_states.png)
+
+*SP brings R$5,067,633.16 (38.3% of revenue), far ahead of RJ (13.3%) and MG (11.7%).*
 
 ### SQL queries and results (MySQL Workbench)
 
@@ -53,9 +59,9 @@ All 11 queries are in [queries_mysql.sql](queries_mysql.sql). All revenue values
 
 | # | Query | What it answers | Result |
 |---|---|---|---|
-| 1 | Order status breakdown | How many orders are in each status? | 96,478 delivered of all orders |
+| 1 | Order status breakdown | How many orders are in each status? | 96,478 of 99,441 orders are delivered |
 | 2 | KPIs | Total revenue, orders, average order value | R$13,221,498.11, 96,478 orders, R$137.04 |
-| 3 | Monthly revenue | How does revenue change month by month? | Jan 2017 to Aug 2018 |
+| 3 | Monthly revenue | How does revenue change month by month? | R$111,798.36 (Jan 2017) to R$838,576.64 (Aug 2018) |
 | 4 | Month-over-month growth (CTE + LAG) | What is the monthly growth rate? | See below |
 | 5 | Best month | Which month earned the most? | 2017-11, R$987,765.37 |
 | 6 | Top 10 categories with revenue share | Which categories drive revenue? | health_beauty is top at 9.3% |
