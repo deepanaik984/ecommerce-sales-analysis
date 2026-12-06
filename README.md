@@ -24,7 +24,7 @@ All money values are in Brazilian reais (R$). Revenue means product price only a
 - **Categories:** The top category is health_beauty (9.3% of revenue). The top 10 categories give 62.4% of revenue.
 - **Geography:** SP (state) alone brings 38.3% of revenue.
 - **Delivery:** Average delivery takes 12.6 days, and 8.1% of orders arrive later than promised.
-- **Payments:** credit_card is the most used payment method (78.5%).
+- **Payments:** credit_card is the most used payment method (78.5% of payment value).
 - **Loyalty:** Only 3.0% of customers order more than once.
 
 ## Recommendations
@@ -46,7 +46,7 @@ All money values are in Brazilian reais (R$). Revenue means product price only a
 **Top 10 categories by revenue**
 ![Top categories chart](screenshots/nb_top_categories.png)
 
-*Health_beauty (R$1,233,131.72, 9.3% of revenue) and watches_gifts (R$1,166,176.98, 8.8%) lead. The top 10 categories together give 62.4% of revenue.*
+*health_beauty (R$1,233,131.72, 9.3% of revenue) and watches_gifts (R$1,166,176.98, 8.8%) lead. The top 10 categories together give 62.4% of revenue.*
 
 **Top 10 states by revenue**
 ![Top states chart](screenshots/nb_top_states.png)
