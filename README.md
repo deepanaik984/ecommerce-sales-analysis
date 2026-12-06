@@ -24,7 +24,7 @@ All money values are in Brazilian reais (R$). Revenue means product price only a
 - **Categories:** The top category is health_beauty (9.3% of revenue). The top 10 categories give 62.4% of revenue.
 - **Geography:** SP (state) alone brings 38.3% of revenue.
 - **Delivery:** Average delivery takes 12.6 days, and 8.1% of orders arrive later than promised.
-- **Payments:** credit_card is the most used payment method (78.3%).
+- **Payments:** credit_card is the most used payment method (78.5%).
 - **Loyalty:** Only 3.0% of customers order more than once.
 
 ## Recommendations
@@ -33,7 +33,7 @@ All money values are in Brazilian reais (R$). Revenue means product price only a
 - **Reduce dependence on one state:** SP brings 38.3% of revenue, so protect this market and test promotions or faster delivery in other states.
 - **Improve delivery reliability:** work with carriers on the slowest routes and give more realistic delivery dates, because late delivery hurts satisfaction and repeat purchases.
 - **Build customer loyalty:** send follow-up emails and offer a small discount on the second purchase, since only 3.0% of customers order again.
-- **Keep credit card checkout smooth:** credit cards make up 78.3% of payment value, so keep this checkout fast and offer clear installment options.
+- **Keep credit card checkout smooth:** credit cards make up 78.5% of payment value, so keep this checkout fast and offer clear installment options.
 
 ## Screenshots
 
@@ -61,9 +61,11 @@ All 11 queries are in [queries_mysql.sql](queries_mysql.sql). All revenue values
 | 6 | Top 10 categories with revenue share | Which categories drive revenue? | health_beauty is top at 9.3% |
 | 7 | Top 10 states with revenue share | Which states drive revenue? | SP brings 38.3% |
 | 8 | Delivery performance | How fast, and how often late? | See below |
-| 9 | Payment methods | How do customers pay? | credit_card is 78.3% of payment value |
+| 9 | Payment methods | How do customers pay? | credit_card is 78.5% of payment value |
 | 10 | Repeat customers | How many customers order again? | 2,801 of 93,358 (3.0%) |
 | 11 | Top 10 customers by spend (RANK) | Who are the biggest customers? | See below |
+
+Query 9 uses delivered orders only, like the other queries. Its total is higher than R$13.2M because payment_value includes shipping, while revenue is product price only.
 
 Queries 9 and 10 do not use the same filters as the revenue queries (query 9 covers all payment rows), so their totals are not directly comparable with R$13.2M.
 
