@@ -48,40 +48,100 @@ All money values are in Brazilian reais (R$). Revenue means product price only a
 ![Top states chart](screenshots/nb_top_states.png)
 
 ### SQL queries and results (MySQL Workbench)
-**All revenue values in the results are in R$ and exclude shipping.**
 
-**1. Order status breakdown**
-![Q1](screenshots/q1_orderStatus.png)
+All 11 queries are in [queries_mysql.sql](queries_mysql.sql). All revenue values are in R$ and exclude shipping.
 
-**2. KPIs: revenue, orders, average order value**
-![Q2](screenshots/q2_kpis.png)
+| # | Query | What it answers | Result |
+|---|---|---|---|
+| 1 | Order status breakdown | How many orders are in each status? | 96,478 delivered of all orders |
+| 2 | KPIs | Total revenue, orders, average order value | R$13,221,498.11, 96,478 orders, R$137.04 |
+| 3 | Monthly revenue | How does revenue change month by month? | Jan 2017 to Aug 2018 |
+| 4 | Month-over-month growth (CTE + LAG) | What is the monthly growth rate? | See below |
+| 5 | Best month | Which month earned the most? | 2017-11, R$987,765.37 |
+| 6 | Top 10 categories with revenue share | Which categories drive revenue? | health_beauty is top at 9.3% |
+| 7 | Top 10 states with revenue share | Which states drive revenue? | SP brings 38.3% |
+| 8 | Delivery performance | How fast, and how often late? | See below |
+| 9 | Payment methods | How do customers pay? | credit_card is 78.3% of payment value |
+| 10 | Repeat customers | How many customers order again? | 2,801 of 93,358 (3.0%) |
+| 11 | Top 10 customers by spend (RANK) | Who are the biggest customers? | See below |
 
-**3. Monthly revenue**
-![Q3](screenshots/q3_monthlyRevenue.png)
+Queries 9 and 10 do not use the same filters as the revenue queries (query 9 covers all payment rows), so their totals are not directly comparable with R$13.2M.
 
-**4. Month-over-month growth (CTE + LAG window function)**
-![Q4](screenshots/q4_monthovermonth.png)
+#### Query 4: Month-over-month growth (CTE + LAG)
 
-**5. Best month**
-![Q5](screenshots/q5_BestMonth.png)
+```sql
+WITH monthly AS (
+    SELECT DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m') AS month,
+           SUM(oi.price) AS revenue
+    FROM orders o
+    JOIN order_items oi ON o.order_id = oi.order_id
+    WHERE o.order_status = 'delivered'
+      AND o.order_purchase_timestamp >= '2017-01-01'
+      AND o.order_purchase_timestamp <  '2018-09-01'
+    GROUP BY month
+)
+SELECT month,
+       ROUND(revenue, 2) AS revenue,
+       ROUND((revenue - LAG(revenue) OVER (ORDER BY month)) * 100
+             / LAG(revenue) OVER (ORDER BY month), 1) AS growth_pct
+FROM monthly
+ORDER BY month;
+```
 
-**6. Top 10 categories with revenue share**
-![Q6](screenshots/q6_Top10Categories.png)
+First rows of the result (the first month has no previous month, so growth is NULL):
 
-**7. Top 10 states with revenue share**
-![Q7](screenshots/q7_Top10States.png)
+| month | revenue (R$) | growth_pct |
+|---|---|---|
+| 2017-01 | 111,798.36 | NULL |
+| 2017-02 | 234,223.40 | 109.5 |
+| 2017-03 | 359,198.85 | 53.4 |
 
-**8. Delivery performance**
-![Q8](screenshots/q8_deliveryPerformance.png)
+![Query 4 in MySQL Workbench](screenshots/q4_monthovermonth.png)
 
-**9. Payment methods**
-![Q9](screenshots/q9_payment.png)
+#### Query 8: Delivery performance
 
-**10. Repeat customers**
-![Q10](screenshots/q10_repeatcustomers.png)
+```sql
+SELECT ROUND(AVG(TIMESTAMPDIFF(SECOND, order_purchase_timestamp,
+                               order_delivered_customer_date) / 86400), 1) AS avg_delivery_days,
+       ROUND(SUM(order_delivered_customer_date > order_estimated_delivery_date)
+             * 100 / COUNT(*), 1) AS late_delivery_pct
+FROM orders
+WHERE order_status = 'delivered'
+  AND order_delivered_customer_date IS NOT NULL;
+```
 
-**11. Top 10 customers by spend (RANK window function)**
-![Q11](screenshots/q11_totalspend.png)
+| avg_delivery_days | late_delivery_pct |
+|---|---|
+| 12.6 | 8.1 |
+
+![Query 8 in MySQL Workbench](screenshots/q8_deliveryPerformance.png)
+
+#### Query 11: Top 10 customers by spend (RANK window function)
+
+```sql
+SELECT customer_unique_id, total_spent, spend_rank
+FROM (
+    SELECT c.customer_unique_id,
+           ROUND(SUM(oi.price), 2) AS total_spent,
+           RANK() OVER (ORDER BY SUM(oi.price) DESC) AS spend_rank
+    FROM orders o
+    JOIN customers c ON o.customer_id = c.customer_id
+    JOIN order_items oi ON o.order_id = oi.order_id
+    WHERE o.order_status = 'delivered'
+    GROUP BY c.customer_unique_id
+) AS ranked
+WHERE spend_rank <= 10
+ORDER BY spend_rank;
+```
+
+Top rows of the result (customer IDs shortened):
+
+| customer_unique_id | total_spent (R$) | spend_rank |
+|---|---|---|
+| 0a0a9211... | 13,440 | 1 |
+| da122df9... | 7,388 | 2 |
+| 763c8b1c... | 7,160 | 3 |
+| dc4802a7... | 6,735 | 4 |
 
 ## How to run
 1. Download the dataset from Kaggle and put the CSV files in a folder named `data/` next to the notebook.
