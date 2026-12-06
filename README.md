@@ -67,8 +67,6 @@ All 11 queries are in [queries_mysql.sql](queries_mysql.sql). All revenue values
 
 Query 9 uses delivered orders only, like the other queries. Its total is higher than R$13.2M because payment_value includes shipping, while revenue is product price only.
 
-Queries 9 and 10 do not use the same filters as the revenue queries (query 9 covers all payment rows), so their totals are not directly comparable with R$13.2M.
-
 #### Query 4: Month-over-month growth (CTE + LAG)
 
 ```sql
