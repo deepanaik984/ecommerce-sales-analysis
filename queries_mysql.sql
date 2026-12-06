@@ -128,14 +128,15 @@ WHERE order_status = 'delivered'
 -- ----------------------------------------------------------
 -- 9. Payment methods, with % share of payment value
 -- ----------------------------------------------------------
-SELECT payment_type,
+SELECT p.payment_type,
        COUNT(*) AS payments,
-       ROUND(SUM(payment_value), 2) AS total_value,
-       ROUND(SUM(payment_value) * 100 / SUM(SUM(payment_value)) OVER (), 1) AS share_pct
-FROM payments
-GROUP BY payment_type
+       ROUND(SUM(p.payment_value), 2) AS total_value,
+       ROUND(SUM(p.payment_value) * 100 / SUM(SUM(p.payment_value)) OVER (), 1) AS share_pct
+FROM payments p
+JOIN orders o ON p.order_id = o.order_id
+WHERE o.order_status = 'delivered'
+GROUP BY p.payment_type
 ORDER BY total_value DESC;
-
 -- ----------------------------------------------------------
 -- 10. Repeat customers: how many customers ordered 2+ times
 --     (customer_unique_id = the real customer)
