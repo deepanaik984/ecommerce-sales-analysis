@@ -16,10 +16,11 @@ Python (pandas, matplotlib), SQL (SQLite and MySQL: joins, CTEs, window function
 
 ## Dataset
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (Kaggle). Only delivered orders are analysed.
+All money values are in Brazilian reais (R$). Revenue means product price only and excludes shipping (`freight_value`).
 
 ## Key findings
-- **Revenue and orders:** Total revenue is 13,221,498.11 from 96,478 delivered orders, with an average order value of 137.04.
-- **Trend:** Revenue grew from 111,798.36 in January 2017 to 838,576.64 in August 2018. The best month was November 2017, possibly due to Black Friday sales.
+- **Revenue and orders:** Total revenue is R$13,221,498.11 from 96,478 delivered orders, with an average order value of R$137.04.
+- **Trend:** Revenue grew from R$111,798.36 in January 2017 to R$838,576.64 in August 2018. The best month was November 2017, possibly due to Black Friday sales.
 - **Categories:** The top category is health_beauty (9.3% of revenue). The top 10 categories give 62.4% of revenue.
 - **Geography:** SP (state) alone brings 38.3% of revenue.
 - **Delivery:** Average delivery takes 12.6 days, and 8.1% of orders arrive later than promised.
