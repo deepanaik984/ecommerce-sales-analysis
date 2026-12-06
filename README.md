@@ -48,6 +48,8 @@ All money values are in Brazilian reais (R$). Revenue means product price only a
 ![Top states chart](screenshots/nb_top_states.png)
 
 ### SQL queries and results (MySQL Workbench)
+**All revenue values in the results are in R$ and exclude shipping.**
+
 **1. Order status breakdown**
 ![Q1](screenshots/q1_orderStatus.png)
 
