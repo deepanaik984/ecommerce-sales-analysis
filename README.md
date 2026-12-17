@@ -11,6 +11,22 @@ Analysis of a Brazilian online marketplace (Olist) to understand revenue, produc
 - How fast are orders delivered, and how often are they late?
 - How do customers pay, and how many come back?
 
+## Dataset
+- Olist Brazilian E-commerce dataset from Kaggle:
+  https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+
+The CSV files are not included in this repository because of their size. Download them from the link above.
+
+## How to run
+
+1. Install Python packages: `pip install -r requirements.txt`
+2. Install MySQL and make sure the server is running on `localhost:3306`.
+3. Download the Olist dataset from Kaggle and keep the CSV files in your `Downloads` folder (or change `search_root` in the first code cell).
+4. Open `ecommerce_sales_analysis.ipynb` in Jupyter and run all cells.
+5. When asked, enter your MySQL password. It is not stored in the notebook.
+
+The first cell copies the CSVs into an `olist_data` folder, and the notebook then loads them into a MySQL database called `olist`.
+
 ## Tools
 Python (pandas, matplotlib), MySQL (joins, CTEs, window functions), Jupyter Notebook, MySQL Workbench
 
