@@ -26,7 +26,7 @@ The CSV files are not included in this repository because of their size. Downloa
 - **Categories:** The top category is health_beauty (9.3% of revenue). The top 10 categories give 62.4% of revenue.
 - **Geography:** SP (state) alone brings 38.3% of revenue.
 - **Delivery:** Average delivery takes 12.6 days, and 8.1% of orders arrive later than promised.
-- **Payments:** credit_card is the most used payment method (78.5% of payment value).
+- **Payments:** credit_card is the most used payment method (78.3% of payment value).
 - **Loyalty:** Only 3.0% of customers order more than once.
 
 ## Recommendations
@@ -35,7 +35,7 @@ The CSV files are not included in this repository because of their size. Downloa
 - **Reduce dependence on one state:** SP brings 38.3% of revenue, so protect this market and test promotions or faster delivery in other states.
 - **Improve delivery reliability:** work with carriers on the slowest routes and give more realistic delivery dates, because late delivery hurts satisfaction and repeat purchases.
 - **Build customer loyalty:** send follow-up emails and offer a small discount on the second purchase, since only 3.0% of customers order again.
-- **Keep credit card checkout smooth:** credit cards make up 78.5% of payment value, so keep this checkout fast and offer clear installment options.
+- **Keep credit card checkout smooth:** credit cards make up 78.3% of payment value, so keep this checkout fast and offer clear installment options.
 
 ## Screenshots
 
@@ -69,7 +69,7 @@ All 11 queries are in [queries_mysql.sql](queries_mysql.sql). All revenue values
 | 6 | Top 10 categories with revenue share | Which categories drive revenue? | health_beauty is top at 9.3% |
 | 7 | Top 10 states with revenue share | Which states drive revenue? | SP brings 38.3% |
 | 8 | Delivery performance | How fast, and how often late? | See below |
-| 9 | Payment methods | How do customers pay? | credit_card is 78.5% of payment value |
+| 9 | Payment methods | How do customers pay? | credit_card is 78.3% of payment value |
 | 10 | Repeat customers | How many customers order again? | 2,801 of 93,358 (3.0%) |
 | 11 | Top 10 customers by spend (RANK) | Who are the biggest customers? | See below |
 
@@ -151,7 +151,7 @@ Top rows of the result (customer IDs shortened):
 | 763c8b1c... | 7,160 | 3 |
 | dc4802a7... | 6,735 | 4 |
 
-## How to Run
+## How to run
 
 ### Python notebook
 1. Download the dataset from [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and keep the CSV files in your `Downloads` folder. The first cell of the notebook copies them into an `olist_data` folder automatically (or change `search_root` in that cell).
@@ -159,7 +159,7 @@ Top rows of the result (customer IDs shortened):
 ```bash
 pip install -r requirements.txt
 ```
-3. Open `ecommerce_sales_analysis.ipynb` and run all cells.
+3. Make sure MySQL is running on `localhost:3306`, open `ecommerce_sales_analysis.ipynb` and run all cells. When asked, enter your MySQL password. It is not stored in the notebook.
 
 ### MySQL queries (MySQL 8.0+)
 1. In MySQL Workbench, create a database: `CREATE DATABASE olist;`
